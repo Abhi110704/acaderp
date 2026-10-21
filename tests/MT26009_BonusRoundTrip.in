@@ -1,0 +1,40 @@
+PROGRAM maxload=24 thesis_min_credits=0 thesis_min_gpa=0.00
+COURSE R REGULAR 4 CORE
+COURSE S SU 0 MANDATORY_SU
+COURSE T THESIS 4 CORE
+STUDENT U Alice
+STUDENT V Thesis
+REGISTER U R 2024-1
+GRADE U R 2024-1 B
+CHANGE DEAN U R 2024-1 I "invalid incomplete replacement"
+CHANGE DEAN U R 2024-1 Z "unknown replacement"
+CHANGE DEAN U R 2024-1 B "no-op replacement"
+REGISTER U S 2024-2
+CHANGE DEAN U S 2024-2 S "pending SU attempt"
+GRADE U S 2024-2 S
+CHANGE DEAN U S 2024-2 A "wrong course type"
+REGISTER V T 2024-1
+GRADE V T 2024-1 S
+CONVERT V T A
+CHANGE DEAN V T 2024-1 B "committee approved change"
+TRANSCRIPT V
+GPA V
+SAVE "MT26009 roundtrip.save"
+CHANGE BAD! U R 2024-1 A "unauthorized change"
+CHANGE DEAN U R 2024-1 A "approved correction"
+GPA U
+TRANSCRIPT U
+GRADE U R 2024-1 C
+TRANSCRIPT U
+LOAD "MT26009 roundtrip.save"
+TRANSCRIPT U
+GPA U
+CHANGE DEAN U R 2024-1 C- "approved second correction"
+SAVE "MT26009 roundtrip.save"
+LOAD "MT26009 roundtrip.save"
+TRANSCRIPT U
+LOAD MT26009_missing.save
+LOAD MT26009_bad.save
+TRANSCRIPT U
+SAVE missing-folder/MT26009.save
+TRANSCRIPT U

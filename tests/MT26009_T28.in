@@ -1,0 +1,6 @@
+PROGRAM total=0 elective=0 mingpa=5x.00 thesis_min_grade=C thesis_min_credits=0 thesis_min_gpa=0.00 maxload=24
+PROGRAM total=0 elective=0 mingpa=0.00 thesis_min_grade=C thesis_min_credits=0 thesis_min_gpa=0.00 maxload=24
+COURSE A REGULAR 1 OPEN
+COURSE B REGULAR 1 OPEN PRE=A,,A
+STUDENT U Uma
+GPA U
