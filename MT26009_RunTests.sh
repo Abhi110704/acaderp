@@ -74,8 +74,8 @@ for input in "$root"/tests/MT26009_T*.in; do
     exit 1
   fi
 done
-if ((passed != 33)); then
-  echo "Expected 33 command fixtures, found $passed" >&2
+if ((passed != 34)); then
+  echo "Expected 34 command fixtures, found $passed" >&2
   exit 1
 fi
 

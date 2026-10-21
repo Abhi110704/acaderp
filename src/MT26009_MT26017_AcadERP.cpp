@@ -610,7 +610,9 @@ class Registrar {
                                           ? (courses.at(p)->type() == CourseType::Su ? "S" : "D")
                                           : item.substr(colon + 1);
           const Grade g = make_grade(minimum);
-          if (grade_rank(g.symbol) < 0 && minimum != "S") throw InvalidCourseException();
+          const bool valid_minimum = courses.at(p)->type() == CourseType::Su
+              ? minimum == "S" : grade_rank(g.symbol) >= 0;
+          if (!valid_minimum) throw InvalidCourseException();
           pre.push_back({p, minimum});
         }
       } else if (t[i].rfind("ANTI=", 0) == 0) {
