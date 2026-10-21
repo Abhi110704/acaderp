@@ -915,6 +915,11 @@ class Registrar {
 class CommandParser {
  public:
   Command parse(const std::string& line) const {
+    const auto first = std::find_if_not(line.begin(), line.end(), [](unsigned char c) {
+      return std::isspace(c) != 0;
+    });
+    if (first == line.end() || *first == '#') return Command{};
+
     std::istringstream input(line);
     std::vector<std::string> tokens;
     while (input >> std::ws && input.peek() != std::char_traits<char>::eof()) {

@@ -104,7 +104,7 @@ try {
   if ($unitProcess.ExitCode -ne 0) { throw 'CourseMaterial deep-copy test failed' }
 
   $fixtures = Get-ChildItem (Join-Path $root 'tests') -Filter 'MT26009_T*.in' | Sort-Object Name
-  if ($fixtures.Count -ne 34) { throw "Expected 34 command fixtures; found $($fixtures.Count)" }
+  if ($fixtures.Count -ne 35) { throw "Expected 35 command fixtures; found $($fixtures.Count)" }
   foreach ($fixture in $fixtures) {
     $result = Invoke-InputFile $binary $fixture.FullName $temp
     if ($result.ExitCode -ne 0) { throw "$($fixture.Name): process exited $($result.ExitCode)" }
