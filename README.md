@@ -14,7 +14,7 @@ make
 The required regression entry point is `./run_tests.sh`. The hand-in archive includes its prefixed shell-runner helper and the test fixtures it needs. On the GitHub checkout, a PowerShell runner is also available for Windows:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\MT26009_RunTests.ps1
+powershell -ExecutionPolicy Bypass -File .\MT26009_MT26017_RunTests.ps1
 ```
 
 To compile and demonstrate the interactive program on Windows:
@@ -65,7 +65,7 @@ TRANSCRIPT S1 | T1@2024-1:A [state=FINAL;history=2024-1:S,CONVERT:A]
 - `LOAD <file>` replays and validates the complete history in temporary state. It replaces the current session only if the whole file is valid; a failed load leaves the existing state unchanged.
 - `CHANGE DEAN <roll> <course> <term> <new-grade> "<reason>"` requires the exact `DEAN` token and a non-blank reason. The transcript records the old and new grade, term, token, and reason. `DEAN` is the assignment token, not an identity service.
 
-The separate `tests/MT26009_BonusRoundTrip.in/.out` integration case checks SAVE/LOAD round trips, restored transcript/GPA/history, quoted paths, corrections, rejected operator actions, malformed or missing files, overwrite, and state preservation after failure.
+The separate `tests/MT26009_MT26017_BonusRoundTrip.in/.out` integration case checks SAVE/LOAD round trips, restored transcript/GPA/history, quoted paths, corrections, rejected operator actions, malformed or missing files, overwrite, and state preservation after failure.
 
 ## Design and milestones
 
@@ -83,6 +83,6 @@ The project brief asks for a scalability discussion for workloads above 3,000 st
 
 ## Submission contents and naming
 
-The classroom submission is one ZIP containing the Makefile, README, `src/`, `tests/`, and executable `run_tests.sh` entry point, plus the prefixed shell helper needed by that entry point. The archive contains no generated reports, PDFs, or compiled binary. Authored source and helper code identify MT26009 Abhiyanshu Anand and MT26017 Akshat Siliyan in opening comments. README and Makefile retain their standard names; other project/test files use the roll-number naming convention.
+The classroom submission is one ZIP containing the Makefile, README, `src/`, `tests/`, and executable `run_tests.sh` entry point, plus the group-prefixed shell helper it calls. The archive contains no generated reports, PDFs, or compiled binary. Authored source and helper code identify MT26009 Abhiyanshu Anand and MT26017 Akshat Siliyan in opening comments. Source, test, and helper filenames use both roll numbers (`MT26009_MT26017_...`). README and Makefile keep their standard names, and `run_tests.sh` keeps its exact required name from the project brief.
 
 The final archive is a classroom packaging aid; it is not committed to GitHub. The detailed documentation PDF and live manual-testing guide are separate review/demo materials.
