@@ -14,7 +14,7 @@ if ($compilerCommand.Source) {
   $compilerDirectory = Split-Path -Parent $compilerCommand.Source
   $env:PATH = $compilerDirectory + ';' + $env:PATH
 }
-$temp = Join-Path $root ('MT26009_Test_' + [Guid]::NewGuid().ToString('N'))
+$temp = Join-Path $root ('MT26009_MT26017_Test_' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $temp | Out-Null
 
 function Assert-Build([string[]]$Arguments) {
@@ -99,12 +99,12 @@ try {
   Assert-Build ($flags + @((Join-Path $root 'src\MT26009_MT26017_AcadERP.cpp'), '-o', $binary))
 
   $unit = Join-Path $temp 'CourseMaterialCopy.exe'
-  Assert-Build ($flags + @((Join-Path $root 'tests\MT26009_CourseMaterialCopy.cpp'), '-o', $unit))
+  Assert-Build ($flags + @((Join-Path $root 'tests\MT26009_MT26017_CourseMaterialCopy.cpp'), '-o', $unit))
   $unitProcess = Start-Process -FilePath $unit -PassThru -Wait -NoNewWindow
   if ($unitProcess.ExitCode -ne 0) { throw 'CourseMaterial deep-copy test failed' }
 
-  $fixtures = Get-ChildItem (Join-Path $root 'tests') -Filter 'MT26009_T*.in' | Sort-Object Name
-  if ($fixtures.Count -ne 35) { throw "Expected 35 command fixtures; found $($fixtures.Count)" }
+  $fixtures = Get-ChildItem (Join-Path $root 'tests') -Filter 'MT26009_MT26017_T*.in' | Sort-Object Name
+  if ($fixtures.Count -ne 36) { throw "Expected 36 command fixtures; found $($fixtures.Count)" }
   foreach ($fixture in $fixtures) {
     $result = Invoke-InputFile $binary $fixture.FullName $temp
     if ($result.ExitCode -ne 0) { throw "$($fixture.Name): process exited $($result.ExitCode)" }
@@ -117,11 +117,11 @@ try {
   }
 
   $badSave = Join-Path $temp 'MT26009_bad.save'
-  [System.IO.File]::WriteAllText($badSave, "ACADERP_SAVE 1`nCOMMAND 3 `"STUDENT`" `"Z`" `"Bob`"`nCOMMAND 2 `"GPA`" `"Z`"`n")
-  $bonusInput = Join-Path $root 'tests\MT26009_BonusRoundTrip.in'
+  [System.IO.File]::WriteAllText($badSave, "ACADERP_SAVE 1`nCOMMAND 3 `"STUDENT`" `"Z`" `"Bob`"`nCOMMAND 3 `"STUDENT`" `"Z`" `"Bob`"`n")
+  $bonusInput = Join-Path $root 'tests\MT26009_MT26017_BonusRoundTrip.in'
   $bonus = Invoke-InputFile $binary $bonusInput $temp
   if ($bonus.ExitCode -ne 0) { throw 'Bonus integration process failed' }
-  $bonusExpected = Join-Path $root 'tests\MT26009_BonusRoundTrip.out'
+  $bonusExpected = Join-Path $root 'tests\MT26009_MT26017_BonusRoundTrip.out'
   Assert-Output $bonus.Out $bonusExpected 'bonus integration'
   $bonusExpectedErr = Expected-Stderr ([System.IO.File]::ReadAllText($bonusExpected))
   if ((Normalize-Output $bonus.Err) -cne (Normalize-Output $bonusExpectedErr)) {

@@ -32,7 +32,7 @@ Type one command per physical line. End input with **Ctrl+Z**, then **Enter** in
 - Regular courses accept `A, A-, B, B-, C, C-, D, E, F, I`. Grade points are `10, 9, 8, 7, 6, 5, 4, 2, 0`; `D` and above pass. `I` is temporary, can be replaced once by a final grade in that attempt, and never contributes to GPA or credits. Symbols are case-sensitive.
 - SU courses accept `S, X, I`; only `S` earns credits, and SU courses never enter GPA. Thesis progress accepts `S` or `X`; a letter grade is assigned only by `CONVERT` while the thesis is `IN_PROGRESS`.
 - A thesis starts `REGISTERED`. `S` makes it `IN_PROGRESS`; `X` makes it `AT_RISK`; a later `S` clears risk; two consecutive `X` progress grades terminate the attempt. Progress terms must be at or after registration and strictly later than the previous progress term. `FINAL` and `TERMINATED` attempts reject further grades.
-- Re-registration requires a failed latest final attempt (`E`, `F`, or `X`) or the one permitted improvement attempt. Improvement is limited to one per course, for a regular course whose latest final grade is `C-` or `D`. The counting attempt is the latest attempt with a final grade, even if an earlier attempt was better.
+- Re-registration is allowed after a failed counting attempt. A thesis terminated by two consecutive `X` progress grades is a closed failed attempt; further grades on it are rejected, but a later `REGISTER` starts a new thesis attempt. A passed course may only be re-registered for the one permitted improvement: one regular-course attempt when the latest counting grade is `C-` or `D`. The counting attempt is the latest final attempt, including a terminated thesis attempt, even if an earlier attempt was better.
 - GPA uses counting attempts from regular courses and converted final theses, includes failures, and excludes SU and incomplete attempts. It uses exact integer weighted arithmetic and rounds half-up to exactly two decimal places. AVG classifies the rounded GPA. No eligible GPA data raises `E_NO_GPA`.
 - `GRAD` reports every failed rule `R1`–`R7` in order. `ELIGIBLE` checks `E1`–`E7` in order; the first failed check decides, and `REGISTER` raises the matching typed exception. Unknown students/courses are reported as their typed entity errors.
 
@@ -67,6 +67,15 @@ TRANSCRIPT S1 | T1@2024-1:A [state=FINAL;history=2024-1:S,CONVERT:A]
 
 The separate `tests/MT26009_MT26017_BonusRoundTrip.in/.out` integration case checks SAVE/LOAD round trips, restored transcript/GPA/history, quoted paths, corrections, rejected operator actions, malformed or missing files, overwrite, and state preservation after failure.
 
+## Assumptions
+
+The project brief specifies SAVE/LOAD round-trip behavior and the DEAN-authorized correction workflow, but leaves the serialization and audit-log layout open. The implementation uses these documented choices:
+
+- Save files use a versioned plain-text command journal beginning with `ACADERP_SAVE 1`. Each successful state-changing command is stored as a quoted token record; queries and SAVE/LOAD commands are not journaled.
+- LOAD is all-or-nothing. It replays the complete journal in a temporary `Registrar` and replaces the live state only after every record succeeds. A missing, malformed, unsupported, or semantically invalid file leaves the live session unchanged. The bonus test includes a valid record followed by a duplicate-student record to verify recovery after partial replay.
+- The audit log is stored as per-attempt `grade_history`, displayed in `TRANSCRIPT`, and preserved through SAVE/LOAD by replaying successful `CHANGE` commands. The brief does not name a separate audit-log file.
+- `CHANGE` selects the newest attempt matching the supplied student, course, and term. The explicit term can identify an earlier, non-counting attempt; only an attempt with a final grade can be corrected. The counting-attempt rules still determine GPA and credit outcomes.
+
 ## Design and milestones
 
 - `Course` is abstract; `RegularCourse`, `SuCourse`, and `ThesisCourse` implement type-specific policies. `Grade` is an immutable value made through a validating factory. `ThesisRecord` owns the thesis state machine.
@@ -77,7 +86,7 @@ The separate `tests/MT26009_MT26017_BonusRoundTrip.in/.out` integration case che
 
 ## Tests and performance
 
-The `tests/` directory contains 35 numbered `.in`/`.out` regression pairs, the SAVE/LOAD/DEAN-change integration pair, and a CourseMaterial deep-copy unit test. The suite checks exact stdout and expected stderr under a warning-as-error C++17 build. Project.pdf requires at least 10 input/output pairs and `run_tests.sh` in the hand-in archive. It does not separately require GitHub publication; keeping the same fixtures and runner in GitHub lets reviewers and teammates reproduce results against the source.
+The `tests/` directory contains 36 numbered `.in`/`.out` regression pairs, the SAVE/LOAD/DEAN-change integration pair, and a CourseMaterial deep-copy unit test. The suite checks exact stdout and expected stderr under a warning-as-error C++17 build. Project.pdf requires at least 10 input/output pairs and `run_tests.sh` in the hand-in archive. It does not separately require GitHub publication; keeping the same fixtures and runner in GitHub lets reviewers and teammates reproduce results against the source.
 
 The project brief asks for a scalability discussion for workloads above 3,000 students handled within an hour. That is a performance discussion target, not a maximum input count. The registries use hash maps with average O(1) lookup; GPA, eligibility, transcript, and graduation scan the relevant course catalogue and/or attempts. No benchmark result is claimed: runtime and memory use depend on the compiler, hardware, and workload. There is no arbitrary student, command, or line-count limit in the implementation.
 

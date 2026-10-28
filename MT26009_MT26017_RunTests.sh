@@ -9,7 +9,7 @@ tmpdir="$(mktemp -d)"
 trap 'rm -rf "$tmpdir"' EXIT
 binary="$tmpdir/acaderp"
 "$compiler" "${flags[@]}" "$root/src/MT26009_MT26017_AcadERP.cpp" -o "$binary"
-"$compiler" "${flags[@]}" "$root/tests/MT26009_CourseMaterialCopy.cpp" -o "$tmpdir/course_material_copy"
+"$compiler" "${flags[@]}" "$root/tests/MT26009_MT26017_CourseMaterialCopy.cpp" -o "$tmpdir/course_material_copy"
 "$tmpdir/course_material_copy"
 
 error_message() {
@@ -52,7 +52,7 @@ expected_stderr() {
 }
 
 passed=0
-for input in "$root"/tests/MT26009_T*.in; do
+for input in "$root"/tests/MT26009_MT26017_T*.in; do
   [[ -e "$input" ]] || { echo "No test inputs found" >&2; exit 1; }
   name="${input%.in}"
   actual="$tmpdir/actual.out"
@@ -74,23 +74,23 @@ for input in "$root"/tests/MT26009_T*.in; do
     exit 1
   fi
 done
-if ((passed != 35)); then
-  echo "Expected 35 command fixtures, found $passed" >&2
+if ((passed != 36)); then
+  echo "Expected 36 command fixtures, found $passed" >&2
   exit 1
 fi
 
-printf 'ACADERP_SAVE 1\nCOMMAND 3 "STUDENT" "Z" "Bob"\nCOMMAND 2 "GPA" "Z"\n' > "$tmpdir/MT26009_bad.save"
-bonus_input="$root/tests/MT26009_BonusRoundTrip.in"
+printf 'ACADERP_SAVE 1\nCOMMAND 3 "STUDENT" "Z" "Bob"\nCOMMAND 3 "STUDENT" "Z" "Bob"\n' > "$tmpdir/MT26009_bad.save"
+bonus_input="$root/tests/MT26009_MT26017_BonusRoundTrip.in"
 bonus_actual="$tmpdir/bonus.actual.out"
 bonus_expected="$tmpdir/bonus.expected.out"
 bonus_normalized="$tmpdir/bonus.normalized.out"
 bonus_actual_err="$tmpdir/bonus.actual.err"
 bonus_expected_err="$tmpdir/bonus.expected.err"
 if ! (cd "$tmpdir" && "$binary" < "$bonus_input" > "$bonus_actual" 2> "$bonus_actual_err"); then
-  echo "FAIL MT26009_BonusRoundTrip.in: program exited non-zero" >&2
+  echo "FAIL MT26009_MT26017_BonusRoundTrip.in: program exited non-zero" >&2
   exit 1
 fi
-awk '{ sub(/\r$/, ""); print }' "$root/tests/MT26009_BonusRoundTrip.out" > "$bonus_expected"
+awk '{ sub(/\r$/, ""); print }' "$root/tests/MT26009_MT26017_BonusRoundTrip.out" > "$bonus_expected"
 expected_stderr "$bonus_expected" "$bonus_expected_err"
 awk '{ sub(/\r$/, ""); print }' "$bonus_actual" > "$bonus_normalized"
 diff -u "$bonus_expected" "$bonus_normalized"
