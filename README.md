@@ -80,6 +80,7 @@ The project brief specifies SAVE/LOAD round-trip behavior and the DEAN-authorize
 
 - `Course` is abstract; `RegularCourse`, `SuCourse`, and `ThesisCourse` implement type-specific policies. `Grade` is an immutable value made through a validating factory. `ThesisRecord` owns the thesis state machine.
 - `Registrar` is the command-facing facade. `CommandParser` tokenizes and validates command shape. `ErpException` and typed subclasses carry stable codes. `Attempt` stores registration state and grade history; `Student` selects each course's counting attempt.
+- `src/MT26009_MT26017_AcadERP.hpp` declares the command-line entry point `acaderp::run_cli()`; the matching `.cpp` contains the implementation and global `main()` wrapper.
 - `CourseMaterial::clone()` and `CourseMaterialSet` demonstrate polymorphic deep copying. The unit test verifies equal retained text and distinct object ownership.
 - Milestone 1 covers the core domain, command parser, exceptions, and GPA. Milestone 2 adds thesis transitions and AVG. Milestone 3 adds E1–E7, repeats/improvements, and R1–R7. Milestone 4 adds transcripts, exception-safe state changes, documentation, and scalability discussion.
 - The C++17 standard library provides `vector`, `unordered_map`, `unique_ptr`, streams, algorithms, filesystem operations, and `std::pmr::unsynchronized_pool_resource`. The pool resource backs the student map and can reuse freed allocations when a load replaces a larger registry with a smaller one.

@@ -6,7 +6,7 @@ CXXFLAGS ?= -std=c++17 -Wall -Wextra -pedantic -Werror -O2
 
 all: acaderp
 
-acaderp: src/MT26009_MT26017_AcadERP.cpp
+acaderp: src/MT26009_MT26017_AcadERP.cpp src/MT26009_MT26017_AcadERP.hpp
 	$(CXX) $(CXXFLAGS) src/MT26009_MT26017_AcadERP.cpp -o acaderp
 
 clean:

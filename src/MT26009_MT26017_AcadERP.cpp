@@ -15,6 +15,7 @@
 #include <unordered_map>
 #include <utility>
 #include <vector>
+#include "MT26009_MT26017_AcadERP.hpp"
 
 namespace acaderp {
 
@@ -963,9 +964,9 @@ class CommandParser {
 
 }  // namespace acaderp
 
-int main() {
-  acaderp::Registrar registrar;
-  acaderp::CommandParser parser;
+int acaderp::run_cli() {
+  Registrar registrar;
+  CommandParser parser;
   std::string line;
   std::size_t line_number = 0;
   try {
@@ -986,3 +987,5 @@ int main() {
   }
   return 0;
 }
+
+int main() { return acaderp::run_cli(); }
