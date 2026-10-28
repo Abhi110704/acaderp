@@ -91,6 +91,10 @@ The `tests/` directory contains 36 numbered `.in`/`.out` regression pairs, the S
 
 The project brief asks for a scalability discussion for workloads above 3,000 students handled within an hour. That is a performance discussion target, not a maximum input count. The registries use hash maps with average O(1) lookup; GPA, eligibility, transcript, and graduation scan the relevant course catalogue and/or attempts. No benchmark result is claimed: runtime and memory use depend on the compiler, hardware, and workload. There is no arbitrary student, command, or line-count limit in the implementation.
 
+## LLM Usage
+
+OpenAI Codex, an LLM-based coding assistant, supported requirement and code review, edge-case analysis, small source/test updates, and documentation drafting. The regression suite was run against the current source, and the project group is responsible for understanding and explaining the submitted code and results.
+
 ## Submission contents and naming
 
 The classroom submission is one ZIP containing the Makefile, README, `src/`, `tests/`, and executable `run_tests.sh` entry point, plus the group-prefixed shell helper it calls. The archive contains no generated reports, PDFs, or compiled binary. Authored source and helper code identify MT26009 Abhiyanshu Anand and MT26017 Akshat Siliyan in opening comments. Source, test, and helper filenames use both roll numbers (`MT26009_MT26017_...`). README and Makefile keep their standard names, and `run_tests.sh` keeps its exact required name from the project brief.
