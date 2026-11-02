@@ -1,4 +1,4 @@
-# MT26009 Abhiyanshu Anand; MT26017 Akshat Siliyan
+# group-20 | MT26017 Akshat Siliyan | MT26009 Abhiyanshu Anand
 $ErrorActionPreference = 'Stop'
 
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -96,10 +96,10 @@ function Expected-Stderr([string]$ExpectedOutput) {
 try {
   $flags = @('-std=c++17', '-Wall', '-Wextra', '-pedantic', '-Werror', '-O2')
   $binary = Join-Path $temp 'acaderp.exe'
-  Assert-Build ($flags + @((Join-Path $root 'src\MT26009_MT26017_AcadERP.cpp'), '-o', $binary))
+  Assert-Build ($flags + @((Join-Path $root 'src\grp_20_AcadERP.cpp'), '-o', $binary))
 
   $unit = Join-Path $temp 'CourseMaterialCopy.exe'
-  Assert-Build ($flags + @((Join-Path $root 'tests\MT26009_MT26017_CourseMaterialCopy.cpp'), '-o', $unit))
+  Assert-Build ($flags + @((Join-Path $root 'tests\grp_20_CourseMaterialCopy.cpp'), '-o', $unit))
   $unitProcess = Start-Process -FilePath $unit -PassThru -Wait -NoNewWindow
   if ($unitProcess.ExitCode -ne 0) { throw 'CourseMaterial deep-copy test failed' }
 

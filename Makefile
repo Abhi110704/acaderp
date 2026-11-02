@@ -1,4 +1,4 @@
-# MT26009 Abhiyanshu Anand; MT26017 Akshat Siliyan
+# Group 20: MT26017 Akshat Siliyan and MT26009 Abhiyanshu Anand
 CXX ?= g++
 CXXFLAGS ?= -std=c++17 -Wall -Wextra -pedantic -Werror -O2
 
@@ -6,8 +6,8 @@ CXXFLAGS ?= -std=c++17 -Wall -Wextra -pedantic -Werror -O2
 
 all: acaderp
 
-acaderp: src/MT26009_MT26017_AcadERP.cpp src/MT26009_MT26017_AcadERP.hpp
-	$(CXX) $(CXXFLAGS) src/MT26009_MT26017_AcadERP.cpp -o acaderp
+acaderp: src/grp_20_AcadERP.cpp src/grp_20_AcadERP.h
+	$(CXX) $(CXXFLAGS) src/grp_20_AcadERP.cpp -o acaderp
 
 clean:
 	rm -f acaderp acaderp.exe

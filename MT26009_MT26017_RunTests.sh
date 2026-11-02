@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# MT26009 Abhiyanshu Anand; MT26017 Akshat Siliyan
+# group-20 | MT26017 Akshat Siliyan | MT26009 Abhiyanshu Anand
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -8,8 +8,8 @@ flags=(-std=c++17 -Wall -Wextra -pedantic -Werror)
 tmpdir="$(mktemp -d)"
 trap 'rm -rf "$tmpdir"' EXIT
 binary="$tmpdir/acaderp"
-"$compiler" "${flags[@]}" "$root/src/MT26009_MT26017_AcadERP.cpp" -o "$binary"
-"$compiler" "${flags[@]}" "$root/tests/MT26009_MT26017_CourseMaterialCopy.cpp" -o "$tmpdir/course_material_copy"
+"$compiler" "${flags[@]}" "$root/src/grp_20_AcadERP.cpp" -o "$binary"
+"$compiler" "${flags[@]}" "$root/tests/grp_20_CourseMaterialCopy.cpp" -o "$tmpdir/course_material_copy"
 "$tmpdir/course_material_copy"
 
 error_message() {
