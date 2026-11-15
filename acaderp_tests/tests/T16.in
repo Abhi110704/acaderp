@@ -1,0 +1,11 @@
+PROGRAM foo=1
+PROGRAM total=abc
+PROGRAM total=2 elective=0 mingpa=1.00 thesis_min_grade=C thesis_min_credits=100 thesis_min_gpa=6.00 maxload=24
+COURSE A REGULAR 2 CORE
+STUDENT S1 Ann
+REGISTER S1 A 2024-1
+GRADE S1 A 2024-1 E
+GPA S1
+REGISTER S1 A 2024-2
+GRADE S1 A 2024-2 D
+GPA S1
