@@ -1,0 +1,10 @@
+
+# Leading # comments are ignored but still count as physical input lines.
+""
+COURSE "C1"REGULAR 3 CORE
+STUDENT "" Alice
+STUDENT S0 ""
+STUDENT S1 "Alice Smith"
+COURSE C1 REGULAR 3 CORE ANTI=UNKNOWN
+COURSE C1 REGULAR 3 CORE
+TRANSCRIPT S1

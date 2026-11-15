@@ -1,0 +1,9 @@
+PROGRAM total=0 elective=0 mingpa=0.00 thesis_min_grade=C thesis_min_credits=1 thesis_min_gpa=0.00 maxload=24
+COURSE R REGULAR 1 OPEN
+COURSE T THESIS 2 OPEN
+STUDENT U Uma
+REGISTER U R 2024-1
+GRADE U R 2024-1 A
+ELIGIBLE U T 2024-2
+REGISTER U T 2024-2
+GPA U

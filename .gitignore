@@ -1,0 +1,16 @@
+# Compiled binaries
+acaderp
+acaderp.exe
+
+# Object and library files
+*.o
+*.obj
+*.a
+*.so
+*.dll
+
+# Build directories
+build/
+
+# IDE settings
+.vscode/

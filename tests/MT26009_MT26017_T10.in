@@ -1,0 +1,8 @@
+PROGRAM total=0 elective=0 mingpa=0.00 thesis_min_grade=C thesis_min_credits=0 thesis_min_gpa=0.00 maxload=5
+COURSE P REGULAR 3 CORE
+COURSE R REGULAR 2 CORE PRE=P:A ANTI=P
+STUDENT U Uma
+REGISTER U P 2024-1
+GRADE U P 2024-1 A
+ELIGIBLE U R 2024-1
+REGISTER U R 2024-1

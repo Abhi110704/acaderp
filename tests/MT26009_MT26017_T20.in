@@ -1,0 +1,10 @@
+PROGRAM total=0 elective=0 mingpa=0.00 thesis_min_grade=C thesis_min_credits=0 thesis_min_gpa=0.00 maxload=24
+COURSE NSS SU 0 MANDATORY_SU
+COURSE R REGULAR 1 OPEN PRE=NSS
+STUDENT U Uma
+REGISTER U NSS 2024-1
+GRADE U NSS 2024-1 S
+ELIGIBLE U R 2024-2
+REGISTER U R 2024-2
+GRADE U R 2024-2 D
+GPA U

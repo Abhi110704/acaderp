@@ -1,0 +1,24 @@
+ERROR 9 E_GRADE_TYPE
+ERROR 10 E_GRADE_SYMBOL
+ERROR 11 E_CORRECTION
+ERROR 13 E_NOT_FINAL
+ERROR 15 E_GRADE_TYPE
+TRANSCRIPT V | T@2024-1:B [state=FINAL;history=2024-1:S,CONVERT:A,CHANGE:DEAN@2024-1:A->B:reason="committee approved change"]
+GPA V 8.00
+SAVED MT26009 roundtrip.save
+ERROR 23 E_OPERATOR
+GPA U 10.00
+TRANSCRIPT U | R@2024-1:A [history=2024-1:B,CHANGE:DEAN@2024-1:B->A:reason="approved correction"] | S@2024-2:S [history=2024-2:S]
+ERROR 27 E_GRADE_FINAL
+TRANSCRIPT U | R@2024-1:A [history=2024-1:B,CHANGE:DEAN@2024-1:B->A:reason="approved correction"] | S@2024-2:S [history=2024-2:S]
+LOADED MT26009 roundtrip.save
+TRANSCRIPT U | R@2024-1:B [history=2024-1:B] | S@2024-2:S [history=2024-2:S]
+GPA U 8.00
+SAVED MT26009 roundtrip.save
+LOADED MT26009 roundtrip.save
+TRANSCRIPT U | R@2024-1:C- [history=2024-1:B,CHANGE:DEAN@2024-1:B->C-:reason="approved second correction"] | S@2024-2:S [history=2024-2:S]
+ERROR 36 E_LOAD_IO
+ERROR 37 E_LOAD_FORMAT
+TRANSCRIPT U | R@2024-1:C- [history=2024-1:B,CHANGE:DEAN@2024-1:B->C-:reason="approved second correction"] | S@2024-2:S [history=2024-2:S]
+ERROR 39 E_SAVE_IO
+TRANSCRIPT U | R@2024-1:C- [history=2024-1:B,CHANGE:DEAN@2024-1:B->C-:reason="approved second correction"] | S@2024-2:S [history=2024-2:S]
