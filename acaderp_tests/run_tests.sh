@@ -1,4 +1,5 @@
 #!/bin/bash
+# group-20 | MT26017 Akshat Siliyan | MT26009 Abhiyanshu Anand
 # usage: ./run_tests.sh [path/to/acaderp] [tests_dir]
 BIN=${1:-./acaderp}; DIR=${2:-tests}; pass=0; total=0
 for f in "$DIR"/T*.in; do

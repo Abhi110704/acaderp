@@ -1,8 +1,10 @@
 #!/bin/bash
+# group-20 | MT26017 Akshat Siliyan | MT26009 Abhiyanshu Anand
 # usage: bash run_bonus_tests.sh <path-to-acaderp> [tests_dir]
 # If tests_dir is omitted, the folder containing this script is used.
 # Format-agnostic: only GPA / AVG / GRAD / ELIGIBLE lines are compared, so the wording of
 # SAVED/LOADED/ERROR lines and the save-file format are up to the implementation.
+
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 BIN=$(readlink -f "${1:-./acaderp}"); DIR=$(readlink -f "${2:-$HERE}")
 [ -x "$BIN" ] || { echo "Binary not found: $BIN  (run make first, then pass its path)"; exit 2; }
