@@ -1,4 +1,5 @@
-# GROUP NUMBER 20
+<!-- group-20 -->
+
 # AcadERP
 
 AcadERP is a C++17 command-line academic records and graduation audit system. It models regular, satisfactory/unsatisfactory (SU), and thesis courses; records student attempts; calculates GPA and average-grade bands; checks registration eligibility; and audits graduation requirements.
