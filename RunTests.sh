@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# group-20 | MT26017 Akshat Siliyan | MT26009 Abhiyanshu Anand
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -9,7 +8,7 @@ tmpdir="$(mktemp -d)"
 trap 'rm -rf "$tmpdir"' EXIT
 binary="$tmpdir/acaderp"
 "$compiler" "${flags[@]}" "$root"/src/*.cpp -o "$binary"
-"$compiler" "${flags[@]}" "$root/tests/grp_20_CourseMaterialCopy.cpp" "$root/src/grp_20_CourseMaterial.cpp" -o "$tmpdir/course_material_copy"
+"$compiler" "${flags[@]}" "$root/tests/CourseMaterialCopy.cpp" "$root/src/CourseMaterial.cpp" -o "$tmpdir/course_material_copy"
 "$tmpdir/course_material_copy"
 
 error_message() {
@@ -52,7 +51,7 @@ expected_stderr() {
 }
 
 passed=0
-for input in "$root"/tests/MT26009_MT26017_T*.in; do
+for input in "$root"/tests/T*.in; do
   [[ -e "$input" ]] || { echo "No test inputs found" >&2; exit 1; }
   name="${input%.in}"
   actual="$tmpdir/actual.out"
@@ -79,18 +78,18 @@ if ((passed != 36)); then
   exit 1
 fi
 
-printf 'ACADERP_SAVE 1\nCOMMAND 3 "STUDENT" "Z" "Bob"\nCOMMAND 3 "STUDENT" "Z" "Bob"\n' > "$tmpdir/MT26009_bad.save"
-bonus_input="$root/tests/MT26009_MT26017_BonusRoundTrip.in"
+printf 'ACADERP_SAVE 1\nCOMMAND 3 "STUDENT" "Z" "Bob"\nCOMMAND 3 "STUDENT" "Z" "Bob"\n' > "$tmpdir/bad.save"
+bonus_input="$root/tests/BonusRoundTrip.in"
 bonus_actual="$tmpdir/bonus.actual.out"
 bonus_expected="$tmpdir/bonus.expected.out"
 bonus_normalized="$tmpdir/bonus.normalized.out"
 bonus_actual_err="$tmpdir/bonus.actual.err"
 bonus_expected_err="$tmpdir/bonus.expected.err"
 if ! (cd "$tmpdir" && "$binary" < "$bonus_input" > "$bonus_actual" 2> "$bonus_actual_err"); then
-  echo "FAIL MT26009_MT26017_BonusRoundTrip.in: program exited non-zero" >&2
+  echo "FAIL BonusRoundTrip.in: program exited non-zero" >&2
   exit 1
 fi
-awk '{ sub(/\r$/, ""); print }' "$root/tests/MT26009_MT26017_BonusRoundTrip.out" > "$bonus_expected"
+awk '{ sub(/\r$/, ""); print }' "$root/tests/BonusRoundTrip.out" > "$bonus_expected"
 expected_stderr "$bonus_expected" "$bonus_expected_err"
 awk '{ sub(/\r$/, ""); print }' "$bonus_actual" > "$bonus_normalized"
 diff -u "$bonus_expected" "$bonus_normalized"

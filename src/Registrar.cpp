@@ -1,4 +1,3 @@
-// group-20 | MT26017 Akshat Siliyan | MT26009 Abhiyanshu Anand
 #include <algorithm>
 #include <cctype>
 #include <filesystem>
@@ -13,17 +12,17 @@
 #include <utility>
 #include <vector>
 
-#include "grp_20_AcademicTypes.h"
-#include "grp_20_CommandParser.h"
-#include "grp_20_Course.h"
-#include "grp_20_RegularCourse.h"
-#include "grp_20_SuCourse.h"
-#include "grp_20_ThesisCourse.h"
-#include "grp_20_Exceptions.h"
-#include "grp_20_Grade.h"
-#include "grp_20_Student.h"
-#include "grp_20_ThesisRecord.h"
-#include "grp_20_AcadERP.h"
+#include "AcademicTypes.h"
+#include "CommandParser.h"
+#include "Course.h"
+#include "RegularCourse.h"
+#include "SuCourse.h"
+#include "ThesisCourse.h"
+#include "Exceptions.h"
+#include "Grade.h"
+#include "Student.h"
+#include "ThesisRecord.h"
+#include "AcadERP.h"
 
 namespace acaderp {
 

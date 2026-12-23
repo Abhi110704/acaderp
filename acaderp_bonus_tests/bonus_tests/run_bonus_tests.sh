@@ -1,5 +1,4 @@
 #!/bin/bash
-# group-20 | MT26017 Akshat Siliyan | MT26009 Abhiyanshu Anand
 # usage: bash run_bonus_tests.sh <path-to-acaderp> [tests_dir]
 # If tests_dir is omitted, the folder containing this script is used.
 # Format-agnostic: only GPA / AVG / GRAD / ELIGIBLE lines are compared, so the wording of

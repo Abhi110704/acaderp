@@ -1,7 +1,6 @@
-// group-20 | MT26017 Akshat Siliyan | MT26009 Abhiyanshu Anand
-#include "grp_20_ThesisCourse.h"
+#include "ThesisCourse.h"
 
-#include "grp_20_Grade.h"
+#include "Grade.h"
 
 namespace acaderp {
 

@@ -1,5 +1,4 @@
-// group-20 | MT26017 Akshat Siliyan | MT26009 Abhiyanshu Anand
-#include "grp_20_CommandParser.h"
+#include "CommandParser.h"
 
 #include <algorithm>
 #include <cctype>
@@ -7,7 +6,7 @@
 #include <sstream>
 #include <utility>
 
-#include "grp_20_Exceptions.h"
+#include "Exceptions.h"
 
 namespace acaderp {
 

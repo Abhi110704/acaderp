@@ -33,7 +33,7 @@ make clean
 A PowerShell test runner is also provided:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\MT26009_MT26017_RunTests.ps1
+powershell -ExecutionPolicy Bypass -File .\RunTests.ps1
 ```
 
 To compile and run the interactive application manually:
@@ -110,9 +110,9 @@ The implementation is divided into focused modules:
 | `CommandParser` | Command tokenization and input validation |
 | `Exceptions` | Typed exception hierarchy with stable error codes |
 | `CourseMaterial` | Polymorphic course-material ownership and deep copying |
-| `grp_20_main.cpp` | Program entry point calling `acaderp::run_cli()` |
+| `main.cpp` | Program entry point calling `acaderp::run_cli()` |
 
-`src/grp_20_AcadERP.h` declares the command-line entry point `acaderp::run_cli()`. The implementation is distributed across the modular source files in `src/`; `src/grp_20_main.cpp` provides the global `main()` function.
+`src/AcadERP.h` declares the command-line entry point `acaderp::run_cli()`. The implementation is distributed across the modular source files in `src/`; `src/main.cpp` provides the global `main()` function.
 
 The design demonstrates:
 

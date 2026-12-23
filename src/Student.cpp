@@ -1,13 +1,12 @@
-// group-20 | MT26017 Akshat Siliyan | MT26009 Abhiyanshu Anand
-#include "grp_20_Student.h"
+#include "Student.h"
 
 #include <algorithm>
 #include <cctype>
 #include <limits>
 #include <utility>
 
-#include "grp_20_Exceptions.h"
-#include "grp_20_Grade.h"
+#include "Exceptions.h"
+#include "Grade.h"
 
 namespace acaderp {
 

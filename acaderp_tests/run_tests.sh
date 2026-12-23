@@ -1,5 +1,4 @@
 #!/bin/bash
-# group-20 | MT26017 Akshat Siliyan | MT26009 Abhiyanshu Anand
 # usage: bash run_tests.sh [path/to/acaderp] [tests_dir]
 HERE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd -- "$HERE/.." && pwd)"

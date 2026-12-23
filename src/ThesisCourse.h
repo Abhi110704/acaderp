@@ -1,11 +1,10 @@
-// group-20 | MT26017 Akshat Siliyan | MT26009 Abhiyanshu Anand
 #pragma once
 
-#include "grp_20_Course.h"
+#include "Course.h"
 
 namespace acaderp {
 
-class SuCourse final : public Course {
+class ThesisCourse final : public Course {
  public:
   using Course::Course;
   CourseType type() const noexcept override;

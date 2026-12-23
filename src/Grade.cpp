@@ -1,5 +1,4 @@
-// group-20 | MT26017 Akshat Siliyan | MT26009 Abhiyanshu Anand
-#include "grp_20_Grade.h"
+#include "Grade.h"
 
 #include <algorithm>
 #include <unordered_map>

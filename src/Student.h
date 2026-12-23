@@ -1,13 +1,12 @@
-// group-20 | MT26017 Akshat Siliyan | MT26009 Abhiyanshu Anand
 #pragma once
 
 #include <string>
 #include <utility>
 #include <vector>
 
-#include "grp_20_AcademicTypes.h"
-#include "grp_20_Course.h"
-#include "grp_20_ThesisRecord.h"
+#include "AcademicTypes.h"
+#include "Course.h"
+#include "ThesisRecord.h"
 
 namespace acaderp {
 

@@ -1,9 +1,8 @@
-// group-20 | MT26017 Akshat Siliyan | MT26009 Abhiyanshu Anand
 #pragma once
 
 #include <string>
 
-#include "grp_20_AcademicTypes.h"
+#include "AcademicTypes.h"
 
 namespace acaderp {
 

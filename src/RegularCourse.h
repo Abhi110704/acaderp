@@ -1,7 +1,6 @@
-// group-20 | MT26017 Akshat Siliyan | MT26009 Abhiyanshu Anand
 #pragma once
 
-#include "grp_20_Course.h"
+#include "Course.h"
 
 namespace acaderp {
 

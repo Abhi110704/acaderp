@@ -1,5 +1,4 @@
 
-# Group 20: MT26017 Akshat Siliyan and MT26009 Abhiyanshu Anand
 
 CXX ?= g++
 CXXFLAGS ?= -std=c++17 -Wall -Wextra -pedantic -Werror -O2
