@@ -4,6 +4,17 @@ AcadERP is a C++17 command-line academic records and graduation audit system. It
 
 The project uses a modular, object-oriented design with inheritance, runtime polymorphism, encapsulation, typed exceptions, and explicit state management. It also includes regression tests, additional edge-case tests, and a separate bonus test suite.
 
+## About
+
+AcadERP is a C++17 command-line system for academic records and graduation audits. It models regular, satisfactory/unsatisfactory (SU), and thesis courses; records student attempts and grades; calculates GPA and average-grade bands; checks registration eligibility against prerequisites and anti-requisites; and audits graduation requirements rule by rule.
+
+**Key features:**
+- Modular object-oriented design with inheritance, polymorphism, and typed exceptions
+- Exact GPA arithmetic, including failures and excluding SU/incomplete attempts
+- Thesis lifecycle tracking: registered, in progress, at risk, final, and terminated
+- Persistent sessions with SAVE/LOAD and an authorized grade-correction workflow
+- Regression, edge-case, and bonus test suites
+
 ## Build and run
 
 Build the required `acaderp` executable using the supplied Makefile:
