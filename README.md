@@ -1,5 +1,3 @@
-<!-- group-20 -->
-
 # AcadERP
 
 AcadERP is a C++17 command-line academic records and graduation audit system. It models regular, satisfactory/unsatisfactory (SU), and thesis courses; records student attempts; calculates GPA and average-grade bands; checks registration eligibility; and audits graduation requirements.
@@ -91,7 +89,7 @@ The bonus functionality extends the application with persistent session storage 
 
 - `SAVE <file>` writes a versioned command history (`ACADERP_SAVE 1`) to a temporary sibling file and then replaces the destination.
 - `LOAD <file>` replays and validates the complete history in temporary state. It replaces the current session only if the whole file is valid; a failed load leaves the existing session unchanged.
-- `CHANGE DEAN <roll> <course> <term> <new-grade> "<reason>"` requires the exact `DEAN` token and a non-blank reason. The transcript records the old and new grade, term, token, and reason. `DEAN` is the assignment token, not an identity service.
+- `CHANGE DEAN <roll> <course> <term> <new-grade> "<reason>"` requires the exact `DEAN` token and a non-blank reason. The transcript records the old and new grade, term, token, and reason. `DEAN` is a fixed authorization token, not an identity service.
 
 The SAVE/LOAD/DEAN-change integration test checks round trips, restored transcript/GPA/history, quoted paths, corrections, rejected operator actions, malformed or missing files, overwrite behavior, and state preservation after a failed load.
 
@@ -232,12 +230,8 @@ The C++17 standard library provides `vector`, `unordered_map`, `unique_ptr`, str
 
 OpenAI Codex, an LLM-based coding assistant, supported requirement and code review, edge-case analysis, small source/test updates, and documentation drafting. The project group is responsible for understanding, validating, and explaining the submitted implementation and its results.
 
-## Submission contents and naming
+## Repository contents
 
-The classroom upload is a single `group-20.zip`, submitted by one group member. It contains the Makefile, README, `src/`, `tests/`, the additional test directories, and the required test-runner scripts.
+The repository contains the Makefile, README, `src/`, `tests/`, the additional test directories, and the test-runner scripts.
 
-No compiled program binaries, such as `acaderp` or `.exe` files, are included in the ZIP or GitHub repository. Test scripts are included as text files.
-
-The `.cpp` and `.h` files use the group's naming convention and begin with the group identification comment. README starts with `<!-- group-20 -->`; shell scripts place the group comment after the required shebang. Makefile and `.in`/`.out` test files are exempt from the comment convention. README and Makefile retain their standard names.
-
-The final archive is a classroom packaging aid; it is not committed to GitHub. The detailed documentation PDF and live manual-testing guide are separate review/demo materials.
+No compiled program binaries, such as `acaderp` or `.exe` files, are included in the repository. Test scripts are included as text files.
